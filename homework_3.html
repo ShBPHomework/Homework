@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест — Characters, have got/has got</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 860px; margin: 0 auto; padding: 20px; background: #fafafa; color: #222; }
+  h2 { text-align: center; }
+  h3 { border-bottom: 2px solid #2b6cb0; padding-bottom: 4px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px 24px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,.07); }
+  input, select { font-size: 16px; padding: 8px; margin: 6px 0; width: 100%; box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; }
+  input[type="radio"] { width: auto; margin: 0 6px 0 0; padding: 0; vertical-align: middle; }
+  label { font-weight: bold; display: block; margin-top: 10px; }
+  .clue { margin: 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+  th, td { border: 1px solid #444; padding: 8px; text-align: center; }
+  th { background: #eef; }
+  td.name { font-weight: bold; background: #f5f5f5; }
+  td.cell { cursor: pointer; font-size: 20px; font-weight: bold; user-select: none; }
+  td.cell.plus { color: #1a7f37; }
+  td.cell.minus { color: #c62828; }
+  td.item { font-weight: bold; background: #f5f5f5; }
+  td.yes { color: #1a7f37; font-size: 20px; }
+  td.no { color: #c62828; font-size: 20px; }
+  button { background: #2b6cb0; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 16px; cursor: pointer; margin-top: 15px; }
+  button:hover { background: #2c5282; }
+  .result-ok { color: #1a7f37; font-weight: bold; }
+  .result-bad { color: #c62828; font-weight: bold; }
+  #status { margin-top: 12px; font-weight: bold; }
+  .mark { font-size: 26px; text-align: center; padding: 15px; border-radius: 10px; margin-top: 15px; }
+  .m5 { background: #d4edda; color: #155724; }
+  .m4 { background: #d1ecf1; color: #0c5460; }
+  .m3 { background: #fff3cd; color: #856404; }
+  .m2 { background: #f8d7da; color: #721c24; }
+  .sent td { text-align: left; }
+  .sent select { width: auto; min-width: 130px; }
+  .q { margin: 10px 0; }
+  .opts span { margin-right: 18px; white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: РЕГИСТРАЦИЯ -->
+<div id="screen-reg" class="screen active">
+  <h2>ШБП | Английский язык | Домашнее задание № 3</h2>
+  <div class="card">
+    <p>Перед началом работы представьтесь, пожалуйста.</p>
+    <label for="surname">Фамилия</label>
+    <input type="text" id="surname" required>
+    <label for="name">Имя</label>
+    <input type="text" id="name" required>
+    <label for="group">Номер группы</label>
+    <select id="group">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <button onclick="startTest()">Начать тест →</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 2: ЗАДАНИЯ -->
+<div id="screen-test" class="screen">
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="card">
+    <h3>Задание 1.</h3>
+    <p><b>Read the riddle, fill in the table (put + or −), this will help you find the answer.
+    Then finish the sentences about the characters.</b></p>
+    <p class="clue">Mr. Adams, Mr. Banks, Mr. Clark and Mr. Dare have different characters.</p>
+    <p class="clue">Mr. Adams and Mr. Clark are not stupid.</p>
+    <p class="clue">Mr. Banks and Mr. Clark are not lazy.</p>
+    <p class="clue">Mr. Clark and Mr. Dare are not boring.</p>
+    <p class="clue">Mr. Adams is not lazy.</p>
+
+    <p><b>Кликайте по ячейкам таблицы:</b> пусто → «+» → «−» → пусто…</p>
+    <table id="grid">
+      <tr><th></th><th>Stupid</th><th>Lazy</th><th>Boring</th><th>Shy</th></tr>
+      <tr><td class="name">Adams</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+      <tr><td class="name">Banks</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+      <tr><td class="name">Clark</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+      <tr><td class="name">Dare</td><td class="cell"></td><td class="cell"></td><td class="cell"></td><td class="cell"></td></tr>
+    </table>
+
+    <p><b>Finish the sentences:</b></p>
+    <table class="sent">
+      <tr><td>1. Mr. Adams is a
+        <select id="q1"><option value="">—</option><option>stupid</option><option>lazy</option><option>boring</option><option>shy</option></select> person.</td></tr>
+      <tr><td>2. Mr. Banks is a
+        <select id="q2"><option value="">—</option><option>stupid</option><option>lazy</option><option>boring</option><option>shy</option></select> person.</td></tr>
+      <tr><td>3. Mr. Clark is a
+        <select id="q3"><option value="">—</option><option>stupid</option><option>lazy</option><option>boring</option><option>shy</option></select> person.</td></tr>
+      <tr><td>4. Mr. Dare is a
+        <select id="q4"><option value="">—</option><option>stupid</option><option>lazy</option><option>boring</option><option>shy</option></select> person.</td></tr>
+    </table>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="card">
+    <h3>Задание 2.</h3>
+    <div class="q"><b>1. Mary can speak six languages. She is …</b>
+      <div class="opts">
+        <span><input type="radio" name="t2q1" value="a"> a) lazy</span>
+        <span><input type="radio" name="t2q1" value="b"> b) stupid</span>
+        <span><input type="radio" name="t2q1" value="c"> c) clever</span>
+      </div>
+    </div>
+    <div class="q"><b>2. Sam doesn’t have many friends. He is …</b>
+      <div class="opts">
+        <span><input type="radio" name="t2q2" value="a"> a) funny</span>
+        <span><input type="radio" name="t2q2" value="b"> b) shy</span>
+        <span><input type="radio" name="t2q2" value="c"> c) lazy</span>
+      </div>
+    </div>
+    <div class="q"><b>3. Ronald makes people laugh. He is …</b>
+      <div class="opts">
+        <span><input type="radio" name="t2q3" value="a"> a) funny</span>
+        <span><input type="radio" name="t2q3" value="b"> b) unkind</span>
+        <span><input type="radio" name="t2q3" value="c"> c) boring</span>
+      </div>
+    </div>
+    <div class="q"><b>4. Vanessa thinks that 2+2=5. She is …</b>
+      <div class="opts">
+        <span><input type="radio" name="t2q4" value="a"> a) clever</span>
+        <span><input type="radio" name="t2q4" value="b"> b) stupid</span>
+        <span><input type="radio" name="t2q4" value="c"> c) unkind</span>
+      </div>
+    </div>
+    <div class="q"><b>5. Peter likes to watch TV all day. He is …</b>
+      <div class="opts">
+        <span><input type="radio" name="t2q5" value="a"> a) lazy</span>
+        <span><input type="radio" name="t2q5" value="b"> b) unkind</span>
+        <span><input type="radio" name="t2q5" value="c"> c) friendly</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 3 -->
+  <div class="card">
+    <h3>Задание 3.</h3>
+    <p><b>Используйте have got, has got, haven’t got, hasn’t got.</b><br>
+    В таблице: зелёная галочка — предмет есть, красный крест — предмета нет.</p>
+    <table id="t3table">
+      <tr><th></th><th>Mary</th><th>Peter</th><th>Sue and Jill</th></tr>
+      <tr><td class="item">🐟 fish</td><td class="no">✗</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td class="item">🚲 bike</td><td class="yes">✓</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td class="item">🎒 bag</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+    </table>
+    <table class="sent">
+      <tr><td>1. Mary <select id="t3q1"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> fish.</td></tr>
+      <tr><td>2. Mary <select id="t3q2"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> a bike.</td></tr>
+      <tr><td>3. Mary <select id="t3q3"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> a bag.</td></tr>
+      <tr><td>4. Peter <select id="t3q4"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> a bike.</td></tr>
+      <tr><td>5. Peter <select id="t3q5"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> fish and a bike.</td></tr>
+      <tr><td>6. Sue and Jill <select id="t3q6"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> fish.</td></tr>
+      <tr><td>7. Sue and Jill <select id="t3q7"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> a bike.</td></tr>
+      <tr><td>8. They <select id="t3q8"><option value="">—</option><option>have got</option><option>has got</option><option>haven’t got</option><option>hasn’t got</option></select> a bag.</td></tr>
+    </table>
+    <button onclick="checkAndSend()">Завершить тест и отправить</button>
+    <div id="status"></div>
+    <div id="finalResult"></div>
+  </div>
+</div>
+
+<script>
+// === НАСТРОЙКА: вставь сюда свой endpoint из Formspree ===
+const FORMSPREE_URL = "https://formspree.io/f/mgaklkpq";
+
+// --- Ключи ответов ---
+const CORRECT_T1 = { q1: "boring", q2: "stupid", q3: "shy", q4: "lazy" };
+const CORRECT_T2 = { t2q1: "c", t2q2: "b", t2q3: "a", t2q4: "b", t2q5: "a" };
+const CORRECT_T3 = {
+  t3q1: "hasn’t got", t3q2: "has got", t3q3: "has got", t3q4: "hasn’t got",
+  t3q5: "hasn’t got", t3q6: "haven’t got", t3q7: "have got", t3q8: "have got"
+};
+
+// Эталонная таблица задания 1
+const TABLE_TRUTH = {
+  Adams: { Stupid: "−", Lazy: "−", Boring: "+", Shy: "−" },
+  Banks: { Stupid: "+", Lazy: "−", Boring: "−", Shy: "−" },
+  Clark: { Stupid: "−", Lazy: "−", Boring: "−", Shy: "+" },
+  Dare:  { Stupid: "−", Lazy: "+", Boring: "−", Shy: "−" }
+};
+const ROWS = ["Adams", "Banks", "Clark", "Dare"];
+const COLS = ["Stupid", "Lazy", "Boring", "Shy"];
+const MAX_TOTAL = 17; // 4 + 5 + 8
+
+const student = {};
+
+function startTest() {
+  const s = document.getElementById("surname").value.trim();
+  const n = document.getElementById("name").value.trim();
+  if (!s || !n) { alert("Заполните фамилию и имя!"); return; }
+  student.surname = s;
+  student.name = n;
+  student.group = document.getElementById("group").value;
+  showScreen("screen-test");
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+// Клик по ячейке таблицы задания 1: пусто -> + -> − -> пусто
+document.querySelectorAll("#grid .cell").forEach(cell => {
+  cell.addEventListener("click", () => {
+    if (cell.textContent === "")      { cell.textContent = "+"; cell.className = "cell plus"; }
+    else if (cell.textContent === "+") { cell.textContent = "−"; cell.className = "cell minus"; }
+    else                               { cell.textContent = "";  cell.className = "cell"; }
+  });
+});
+
+function getTableState() {
+  const state = {};
+  document.querySelectorAll("#grid tr").forEach((row, i) => {
+    if (i === 0) return;
+    const name = row.querySelector(".name").textContent;
+    state[name] = {};
+    row.querySelectorAll(".cell").forEach((cell, j) => {
+      state[name][COLS[j]] = cell.textContent === "+" ? "+" : (cell.textContent === "−" ? "−" : "");
+    });
+  });
+  return state;
+}
+
+function getRadio(name) {
+  const r = document.querySelector(`input[name="${name}"]:checked`);
+  return r ? r.value : "";
+}
+
+function getMark(percent) {
+  if (percent >= 84) return 5;
+  if (percent >= 67) return 4;
+  if (percent >= 52) return 3;
+  return 2;
+}
+
+function checkAndSend() {
+  // --- Задание 1 ---
+  const t1 = { q1: val("q1"), q2: val("q2"), q3: val("q3"), q4: val("q4") };
+  if (Object.values(t1).some(v => !v)) { alert("Заполните все предложения в задании 1!"); return; }
+  let score1 = 0;
+  for (const k in CORRECT_T1) if (t1[k] === CORRECT_T1[k]) score1++;
+
+  // --- Задание 2 ---
+  const t2 = {};
+  for (let i = 1; i <= 5; i++) t2["t2q" + i] = getRadio("t2q" + i);
+  if (Object.values(t2).some(v => !v)) { alert("Ответьте на все 5 вопросов задания 2!"); return; }
+  let score2 = 0;
+  for (const k in CORRECT_T2) if (t2[k] === CORRECT_T2[k]) score2++;
+
+  // --- Задание 3 ---
+  const t3 = {};
+  for (let i = 1; i <= 8; i++) t3["t3q" + i] = val("t3q" + i);
+  if (Object.values(t3).some(v => !v)) { alert("Заполните все предложения в задании 3!"); return; }
+  let score3 = 0;
+  for (const k in CORRECT_T3) if (t3[k] === CORRECT_T3[k]) score3++;
+
+  // --- Итоги ---
+  const total = score1 + score2 + score3;
+  const percent = Math.round(total / MAX_TOTAL * 100);
+  const mark = getMark(percent);
+
+  // Сверка таблицы с эталоном (для учителя)
+  const table = getTableState();
+  let tableMatch = 0;
+  ROWS.forEach(r => COLS.forEach(c => { if (table[r][c] === TABLE_TRUTH[r][c]) tableMatch++; }));
+
+  // Показ результата ученику
+  const markCls = "m" + mark;
+  document.getElementById("finalResult").innerHTML = `
+    <div class="mark ${markCls}">
+      ${student.surname} ${student.name}, группа ${student.group}<br>
+      Баллы: <b>${total} из ${MAX_TOTAL}</b> (${percent}%)<br>
+      Задание 1: ${score1}/4 &nbsp; Задание 2: ${score2}/5 &nbsp; Задание 3: ${score3}/8<br>
+      Оценка: <b>${mark}</b>
+    </div>`;
+  const status = document.getElementById("status");
+  status.innerHTML = '<span class="result-ok">Результаты отправлены учителю.</span>';
+
+  // --- Отправка письма учителю ---
+  fetch(FORMSPREE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: `Тест: ${student.surname} ${student.name}, группа ${student.group} — оценка ${mark}`,
+      Фамилия: student.surname,
+      Имя: student.name,
+      Группа: student.group,
+      "Задание 1 (из 4)": score1,
+      "Ответы задания 1": `1. Adams = ${t1.q1}; 2. Banks = ${t2.q2 ? "" : ""}2. Banks = ${t1.q2}; 3. Clark = ${t1.q3}; 4. Dare = ${t1.q4}`,
+      "Задание 2 (из 5)": score2,
+      "Ответы задания 2": Object.keys(CORRECT_T2).map((k, i) => `${i + 1}. ${t2[k] || "—"}`).join("; "),
+      "Задание 3 (из 8)": score3,
+      "Ответы задания 3": Object.keys(CORRECT_T3).map((k, i) => `${i + 1}. ${t3[k] || "—"}`).join("; "),
+      "Таблица задания 1 (+/−)": ROWS.map(r => `${r}: ${COLS.map(c => `${c}=${table[r][c] || "·"}`).join(" ")}`).join(" | "),
+      "Совпадений ячеек с эталоном": `${tableMatch}/16`,
+      "ИТОГО": `${total} из ${MAX_TOTAL} (${percent}%), оценка ${mark}`
+    })
+  })
+  .then(r => { if (!r.ok) throw new Error("Ошибка отправки"); })
+  .catch(() => {
+    status.innerHTML += ' <span class="result-bad">⚠ Не удалось отправить. Покажите экран с оценкой учителю.</span>';
+  });
+}
+
+function val(id) { return document.getElementById(id).value; }
+</script>
+</body>
+</html>
