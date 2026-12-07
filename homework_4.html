@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ШБП | Английский язык | Домашнее задание № 4</title>
+<style>
+  body { font-family: Georgia, serif; max-width: 900px; margin: 0 auto; padding: 20px; background: #fafafa; color: #222; }
+  h2 { text-align: center; }
+  h3 { border-bottom: 2px solid #2b6cb0; padding-bottom: 4px; }
+  .screen { display: none; }
+  .screen.active { display: block; }
+  .card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px 24px; margin: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,.07); }
+  input, select { font-size: 16px; padding: 8px; margin: 6px 0; width: 100%; box-sizing: border-box; border: 1px solid #bbb; border-radius: 6px; }
+  input[type="radio"] { width: auto; margin: 0 6px 0 0; padding: 0; vertical-align: middle; }
+  label { font-weight: bold; display: block; margin-top: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 15px 0; }
+  th, td { border: 1px solid #444; padding: 8px; text-align: center; }
+  th { background: #eef; }
+  td.item { font-weight: bold; background: #f5f5f5; }
+  td.yes { color: #1a7f37; font-size: 20px; }
+  td.no { color: #c62828; font-size: 20px; }
+  .match select { width: auto; min-width: 90px; }
+  .q { margin: 14px 0; }
+  .opts { margin-top: 4px; }
+  .opts label { font-weight: normal; display: block; margin: 6px 0 0 0; }
+  .sent td { text-align: left; }
+  .sent select { width: auto; min-width: 130px; display: inline-block; margin: 0 6px; vertical-align: middle; }
+  button { background: #2b6cb0; color: #fff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 16px; cursor: pointer; margin-top: 15px; }
+  button:hover { background: #2c5282; }
+  .result-ok { color: #1a7f37; font-weight: bold; }
+  .result-bad { color: #c62828; font-weight: bold; }
+  #status { margin-top: 12px; font-weight: bold; }
+  .mark { font-size: 24px; text-align: center; padding: 15px; border-radius: 10px; margin-top: 15px; }
+  .m5 { background: #d4edda; color: #155724; }
+  .m4 { background: #d1ecf1; color: #0c5460; }
+  .m3 { background: #fff3cd; color: #856404; }
+  .m2 { background: #f8d7da; color: #721c24; }
+  .hint { font-size: 14px; color: #666; }
+  .sched td { text-align: left; font-size: 17px; }
+  .sched .time { font-size: 17px; }
+</style>
+</head>
+<body>
+
+<!-- ЭКРАН 1: РЕГИСТРАЦИЯ -->
+<div id="screen-reg" class="screen active">
+  <h2>Тест: ШБП | Английский язык | Домашнее задание № 4</h2>
+  <div class="card">
+    <p>Перед началом работы представьтесь, пожалуйста.</p>
+    <label for="surname">Фамилия</label>
+    <input type="text" id="surname" required>
+    <label for="name">Имя</label>
+    <input type="text" id="name" required>
+    <label for="group">Номер группы</label>
+    <select id="group">
+      <option value="1">1</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <button onclick="startTest()">Начать тест →</button>
+  </div>
+</div>
+
+<!-- ЭКРАН 2: ЗАДАНИЯ -->
+<div id="screen-test" class="screen">
+
+  <!-- ЗАДАНИЕ 1 -->
+  <div class="card">
+    <h3>Задание 1.</h3>
+    <p>Для каждой фразы выберите нужную букву из списка.</p>
+    <table class="match">
+      <tr><td class="item">1. It's half past ten.</td>
+        <td><select id="m1"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">2. It's four o'clock.</td>
+        <td><select id="m2"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">3. It's noon.</td>
+        <td><select id="m3"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">4. It's a quarter past two.</td>
+        <td><select id="m4"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">5. It's five to nine.</td>
+        <td><select id="m5"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">6. It's ten past six.</td>
+        <td><select id="m6"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">7. It's a quarter to seven.</td>
+        <td><select id="m7"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+      <tr><td class="item">8. It's midnight.</td>
+        <td><select id="m8"><option value="">—</option><option>A) 6:45</option><option>B) 8:55</option><option>C) 10:30</option><option>D) 12:00 PM</option><option>E) 04:00</option><option>F) 6:10</option><option>G) 12:00 AM</option><option>H) 2:15</option></select></td></tr>
+    </table>
+  </div>
+
+  <!-- ЗАДАНИЕ 2 -->
+  <div class="card">
+    <h3>Задание 2.</h3>
+    <table class="sched">
+      <tr><th colspan="2">Sam's day</th></tr>
+      <tr><td class="item">Get up</td><td class="time">🕖 7:00</td></tr>
+      <tr><td class="item">Breakfast</td><td class="time">🕢 7:30</td></tr>
+      <tr><td class="item">Go to school</td><td class="time">🕗 8:00</td></tr>
+      <tr><td class="item">Homework</td><td class="time">🕓 4:00</td></tr>
+      <tr><td class="item">Go to bed</td><td class="time">🕤 9:30</td></tr>
+    </table>
+    <p class="hint">Выберите время, записанное словами, для каждого пункта режима дня.</p>
+    <div class="q"><b>1. When does Sam get up?</b>
+      <div class="opts">
+        <label><input type="radio" name="t2q1" value="a"> a) half past nine</label>
+        <label><input type="radio" name="t2q1" value="b"> b) seven o'clock</label>
+        <label><input type="radio" name="t2q1" value="c"> c) eight o'clock</label>
+      </div>
+    </div>
+    <div class="q"><b>2. When does Sam have breakfast?</b>
+      <div class="opts">
+        <label><input type="radio" name="t2q2" value="a"> a) eight o'clock</label>
+        <label><input type="radio" name="t2q2" value="b"> b) seven o'clock</label>
+        <label><input type="radio" name="t2q2" value="c"> c) half past seven</label>
+      </div>
+    </div>
+    <div class="q"><b>3. When does Sam go to school?</b>
+      <div class="opts">
+        <label><input type="radio" name="t2q3" value="a"> a) eight o'clock</label>
+        <label><input type="radio" name="t2q3" value="b"> b) half past seven</label>
+        <label><input type="radio" name="t2q3" value="c"> c) four o'clock</label>
+      </div>
+    </div>
+    <div class="q"><b>4. When does Sam start doing his homework?</b>
+      <div class="opts">
+        <label><input type="radio" name="t2q4" value="a"> a) half past nine</label>
+        <label><input type="radio" name="t2q4" value="b"> b) four o'clock</label>
+        <label><input type="radio" name="t2q4" value="c"> c) seven o'clock</label>
+      </div>
+    </div>
+    <div class="q"><b>5. When does Sam go to bed?</b>
+      <div class="opts">
+        <label><input type="radio" name="t2q5" value="a"> a) half past seven</label>
+        <label><input type="radio" name="t2q5" value="b"> b) eight o'clock</label>
+        <label><input type="radio" name="t2q5" value="c"> c) half past nine</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ЗАДАНИЕ 3 -->
+  <div class="card">
+    <h3>Задание 3.</h3>
+    <p><b>Используйте have got / has got.</b> В таблице: ✓ — предмет есть, ✗ — предмета нет.</p>
+    <table>
+      <tr><th></th><th>my sister 👧</th><th>my parents 👨‍👩‍👧</th></tr>
+      <tr><td class="item">🧸 a doll</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td class="item">🚲 a bike</td><td class="yes">✓</td><td class="no">✗</td></tr>
+      <tr><td class="item">🖍️ pencils</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td class="item">📺 a TV</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td class="item">✏️ a pen</td><td class="no">✗</td><td class="yes">✓</td></tr>
+      <tr><td class="item">📚 books</td><td class="yes">✓</td><td class="no">✗</td></tr>
+    </table>
+    <p class="hint">В каждом пункте выберите: правильное начало вопроса (Has/Have) и правильный краткий ответ.</p>
+    <table class="sent">
+      <tr><td>1) <select id="t3q1"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my sister got a doll? —
+        <select id="t3a1"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+      <tr><td>2) <select id="t3q2"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my sister got pencils? —
+        <select id="t3a2"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+      <tr><td>3) <select id="t3q3"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my parents got a TV? —
+        <select id="t3a3"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+      <tr><td>4) <select id="t3q4"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my parents got books? —
+        <select id="t3a4"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+      <tr><td>5) <select id="t3q5"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my sister got a bike? —
+        <select id="t3a5"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+      <tr><td>6) <select id="t3q6"><option value="">—</option><option>Has</option><option>Have</option></select>
+        my parents got a pen? —
+        <select id="t3a6"><option value="">—</option><option>Yes, she has.</option><option>No, she hasn't.</option><option>Yes, they have.</option><option>No, they haven't.</option></select></td></tr>
+    </table>
+    <button onclick="checkAndSend()">Завершить тест и отправить</button>
+    <div id="status"></div>
+    <div id="finalResult"></div>
+  </div>
+</div>
+
+<script>
+// === НАСТРОЙКА: вставь сюда свой endpoint из Formspree ===
+const FORMSPREE_URL = "https://formspree.io/f/mgaklkpq";
+
+// --- Ключи ---
+const CORRECT_T1 = { m1: "C", m2: "E", m3: "D", m4: "H", m5: "B", m6: "F", m7: "A", m8: "G" };
+// Задание 2: ключи соответствуют времени словами
+// 1 — seven o'clock (b), 2 — half past seven (c), 3 — eight o'clock (a), 4 — four o'clock (b), 5 — half past nine (c)
+const CORRECT_T2 = { t2q1: "b", t2q2: "c", t2q3: "a", t2q4: "b", t2q5: "c" };
+const CORRECT_T3Q = { t3q1: "Has", t3q2: "Has", t3q3: "Have", t3q4: "Have", t3q5: "Has", t3q6: "Have" };
+const CORRECT_T3A = {
+  t3a1: "Yes, she has.",
+  t3a2: "No, she hasn't.",
+  t3a3: "Yes, they have.",
+  t3a4: "No, they haven't.",
+  t3a5: "Yes, she has.",
+  t3a6: "Yes, they have."
+};
+
+const MAX_TOTAL = 19; // 8 + 5 + 6
+const student = {};
+
+function startTest() {
+  const s = document.getElementById("surname").value.trim();
+  const n = document.getElementById("name").value.trim();
+  if (!s || !n) { alert("Заполните фамилию и имя!"); return; }
+  student.surname = s;
+  student.name = n;
+  student.group = document.getElementById("group").value;
+  showScreen("screen-test");
+}
+
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function getRadio(name) {
+  const r = document.querySelector(`input[name="${name}"]:checked`);
+  return r ? r.value : "";
+}
+
+function getMark(percent) {
+  if (percent >= 84) return 5;
+  if (percent >= 67) return 4;
+  if (percent >= 52) return 3;
+  return 2;
+}
+
+function checkAndSend() {
+  // --- Задание 1 ---
+  const t1 = {};
+  for (let i = 1; i <= 8; i++) {
+    const v = document.getElementById("m" + i).value;
+    if (!v) { alert("Выберите ответы во всех 8 пунктах задания 1!"); return; }
+    t1["m" + i] = v.charAt(0);
+  }
+  let score1 = 0;
+  for (const k in CORRECT_T1) if (t1[k] === CORRECT_T1[k]) score1++;
+
+  // --- Задание 2 ---
+  const t2 = {};
+  for (let i = 1; i <= 5; i++) {
+    const v = getRadio("t2q" + i);
+    if (!v) { alert("Ответьте на все 5 вопросов задания 2!"); return; }
+    t2["t2q" + i] = v;
+  }
+  let score2 = 0;
+  for (const k in CORRECT_T2) if (t2[k] === CORRECT_T2[k]) score2++;
+
+  // --- Задание 3 ---
+  const t3q = {}, t3a = {};
+  for (let i = 1; i <= 6; i++) {
+    const q = document.getElementById("t3q" + i).value;
+    const a = document.getElementById("t3a" + i).value;
+    if (!q || !a) { alert("Заполните все 6 вопросов и ответов в задании 3!"); return; }
+    t3q["t3q" + i] = q;
+    t3a["t3a" + i] = a;
+  }
+  let score3 = 0;
+  for (let i = 1; i <= 6; i++) {
+    if (t3q["t3q" + i] === CORRECT_T3Q["t3q" + i] &&
+        t3a["t3a" + i] === CORRECT_T3A["t3a" + i]) score3++;
+  }
+
+  // --- Итоги ---
+  const total = score1 + score2 + score3;
+  const percent = Math.round(total / MAX_TOTAL * 100);
+  const mark = getMark(percent);
+
+  document.getElementById("finalResult").innerHTML = `
+    <div class="mark m${mark}">
+      ${student.surname} ${student.name}, группа ${student.group}<br>
+      Баллы: <b>${total} из ${MAX_TOTAL}</b> (${percent}%)<br>
+      Задание 1: ${score1}/8 &nbsp; Задание 2: ${score2}/5 &nbsp; Задание 3: ${score3}/6<br>
+      Оценка: <b>${mark}</b>
+    </div>`;
+  const status = document.getElementById("status");
+  status.innerHTML = '<span class="result-ok">Результаты отправлены учителю.</span>';
+
+  // --- Отправка письма учителю ---
+  fetch(FORMSPREE_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      _subject: `Домашнее задание № 4: ${student.surname} ${student.name}, группа ${student.group} — оценка ${mark}`,
+      Фамилия: student.surname,
+      Имя: student.name,
+      Группа: student.group,
+      "Задание 1 (из 8)": score1,
+      "Ответы задания 1": Object.keys(CORRECT_T1).map((k, i) => `${i + 1}. ${t1[k]} (верно: ${CORRECT_T1[k]})`).join("; "),
+      "Задание 2 (из 5)": score2,
+      "Ответы задания 2": Object.keys(CORRECT_T2).map((k, i) => `${i + 1}. ${t2[k]} (верно: ${CORRECT_T2[k]})`).join("; "),
+      "Задание 3 (из 6)": score3,
+      "Ответы задания 3": Object.keys(CORRECT_T3Q).map((k, i) =>
+        `${i + 1}. ${t3q[k]} ${t3a[k]} (верно: ${CORRECT_T3Q[k]} / ${CORRECT_T3A[k]})`).join("; "),
+      "ИТОГО": `${total} из ${MAX_TOTAL} (${percent}%), оценка ${mark}`
+    })
+  })
+  .then(r => { if (!r.ok) throw new Error("Ошибка отправки"); })
+  .catch(() => {
+    status.innerHTML += ' <span class="result-bad">⚠ Не удалось отправить. Покажите экран с оценкой учителю.</span>';
+  });
+}
+</script>
+</body>
+</html>
